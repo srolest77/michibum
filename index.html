@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#262A55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Michibum</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mesa: #262A55;
+  --mesa-2: #30356A;
+  --mesa-3: #3C427F;
+  --papel: #FFF6E3;
+  --tinta: #191B36;
+  --rosa: #FF4F9A;
+  --amarillo: #FFD23F;
+  --verde: #3BB273;
+  --suave: #B9BCE0;
+  --display: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
+  --ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--mesa);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
+  background-size: 14px 14px;
+  color: var(--papel);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.4;
+  overscroll-behavior: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+input {
+  font: inherit; width: 100%; padding: 14px 16px; border-radius: 12px;
+  border: 2px solid var(--tinta); background: var(--papel); color: var(--tinta);
+  font-weight: 600; font-size: 18px;
+}
+#app { height: 100%; max-width: 560px; margin: 0 auto; }
+
+/* Botones con «mala impresión» de imprenta: sombra sólida desplazada */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 2px solid var(--tinta); border-radius: 14px; padding: 13px 18px;
+  background: var(--papel); color: var(--tinta); font-weight: 800; font-size: 17px;
+  box-shadow: 4px 4px 0 var(--tinta); transition: transform .08s, box-shadow .08s;
+}
+.btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
+.btn.rosa { background: var(--rosa); color: #fff; }
+.btn.amarillo { background: var(--amarillo); }
+.btn.ghost { background: transparent; color: var(--papel); border-color: var(--mesa-3); box-shadow: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.link { background: none; border: 0; color: var(--suave); text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* ---------- Inicio ---------- */
+.home { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 28px 22px 40px; }
+.logo { font-family: var(--display); font-size: clamp(64px, 22vw, 104px); line-height: .86; margin: 0; letter-spacing: -1px; position: relative; }
+.logo span { display: block; color: var(--papel); text-shadow: 5px 5px 0 var(--rosa), -2px -2px 0 rgba(255,210,63,.7); }
+.logo span + span { padding-left: .5em; }
+.logo .mecha { position: absolute; right: 6%; top: -6px; font-size: .5em; text-shadow: none; transform: rotate(14deg); }
+.tag { margin: 0 0 6px; font-size: 18px; color: var(--suave); max-width: 30ch; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--suave); }
+.join { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.join input { text-transform: uppercase; letter-spacing: 6px; font-family: var(--display); font-weight: 400; }
+.or { text-align: center; color: var(--suave); margin: 2px 0; }
+
+/* ---------- Sala de espera ---------- */
+.lobby { padding: 22px 20px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
+.codebox { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 18px; padding: 16px 18px; box-shadow: 6px 6px 0 var(--rosa); }
+.codebox p { margin: 0; font-weight: 600; }
+.code { font-family: var(--display); font-size: 64px; letter-spacing: 10px; line-height: 1.05; }
+.codebox .row { display: flex; gap: 10px; margin-top: 10px; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plist li { display: flex; align-items: center; gap: 12px; background: var(--mesa-2); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 18px; }
+.plist .av { font-size: 28px; }
+.plist .host { margin-left: auto; font-size: 13px; color: var(--amarillo); font-weight: 600; }
+.plist .kick { margin-left: auto; background: none; border: 0; color: var(--suave); font-size: 14px; text-decoration: underline; }
+.hint { color: var(--suave); margin: 0; }
+
+/* ---------- Partida ---------- */
+.game { height: 100%; display: flex; flex-direction: column; }
+.game > * { flex-shrink: 0; }
+.game > .handwrap { flex: 1 1 auto; flex-shrink: 1; }
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; }
+.roomchip { background: var(--mesa-2); border: 0; border-radius: 10px; padding: 6px 10px; font-weight: 800; letter-spacing: 2px; font-size: 14px; }
+.top .sp { flex: 1; }
+.iconbtn { background: var(--mesa-2); border: 0; border-radius: 10px; width: 38px; height: 34px; font-size: 18px; }
+
+.rivals { display: flex; gap: 8px; overflow-x: auto; padding: 6px 12px 10px; scrollbar-width: none; }
+.rivals::-webkit-scrollbar { display: none; }
+.rival { flex: 0 0 auto; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; background: var(--mesa-2); border-radius: 14px; padding: 6px 12px 6px 8px; position: relative; border: 2px solid transparent; }
+.rival .av { font-size: 26px; line-height: 1; grid-row: 1 / 3; }
+.rival .nm { font-weight: 600; font-size: 14px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rival .ct { font-size: 13px; color: var(--suave); line-height: 1.1; }
+.rival.turn { border-color: var(--amarillo); background: var(--mesa-3); }
+.rival.turn::after { content: attr(data-turns); position: absolute; top: -8px; right: -6px; background: var(--amarillo); color: var(--tinta); font-size: 12px; font-weight: 800; border-radius: 99px; padding: 1px 7px; }
+.rival.turn[data-turns=""]::after { display: none; }
+.rival.dead { opacity: .45; filter: grayscale(1); }
+
+.table { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 6px 18px 4px; align-items: center; }
+.pile { position: relative; justify-self: center; width: 72px; height: 96px; border: 0; padding: 0; background: none; }
+.pile .stack { position: absolute; inset: 0; border-radius: 12px; border: 2px solid var(--tinta); background: var(--tinta); box-shadow: 4px 4px 0 var(--rosa), 8px 8px 0 var(--tinta); }
+.pile .stack::before { content: ""; position: absolute; inset: 7px; border-radius: 7px; border: 2px dashed rgba(255,79,154,.55); }
+.pile .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 28px; color: var(--papel); }
+.pile .lbl { position: absolute; left: -30px; right: -30px; bottom: -24px; white-space: nowrap; text-align: center; font-size: 13px; color: var(--suave); font-weight: 600; }
+.pile.can .stack { animation: invite 1.4s ease-in-out infinite; }
+@keyframes invite { 50% { box-shadow: 4px 4px 0 var(--amarillo), 8px 8px 0 var(--tinta); } }
+.pile .empty { position: absolute; inset: 0; border-radius: 12px; border: 2px dashed var(--mesa-3); display: grid; place-items: center; color: var(--suave); font-size: 13px; }
+
+.status { margin: 30px 14px 0; }
+.banner { background: var(--mesa-2); border-radius: 14px; padding: 10px 14px; }
+.banner strong { display: block; font-size: 17px; }
+.banner span { color: var(--suave); font-size: 14px; }
+.banner.mine { background: var(--amarillo); color: var(--tinta); }
+.banner.mine span { color: var(--tinta); opacity: .75; }
+.banner.window { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); }
+.banner.window span { color: var(--tinta); opacity: .7; }
+.banner.window.cancel { background: #FFD9E8; }
+
+/* La mecha: el tiempo para decir «¡Ni hablar!» se consume como un petardo */
+.fuse { position: relative; height: 10px; margin-top: 8px; }
+.fuse i { position: absolute; left: 0; top: 4px; height: 3px; width: 100%; background: repeating-linear-gradient(90deg, var(--tinta) 0 6px, transparent 6px 9px); transform-origin: left; animation: burn linear forwards; }
+.fuse i::after { content: "✨"; position: absolute; right: -10px; top: -9px; font-size: 16px; }
+@keyframes burn { from { width: 100%; } to { width: 0%; } }
+
+.log { margin: 6px 14px 0; font-size: 13px; color: var(--suave); min-height: 18px; }
+.log p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log p:last-child { color: var(--papel); }
+
+.handwrap { overflow-y: auto; padding: 12px 12px 12px; min-height: 120px; }
+.hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px 8px; }
+.info { margin: 0 12px 4px; min-height: 38px; font-size: 14px; line-height: 1.35; color: var(--suave); }
+.info b { color: var(--papel); }
+.bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px 12px; background: var(--mesa); border-top: 2px solid var(--mesa-2); }
+.bar .btn { padding: 14px 10px; font-size: 16px; }
+.bar .full { grid-column: 1 / -1; }
+
+/* ---------- Cartas ---------- */
+.card {
+  --c: var(--rosa);
+  position: relative; aspect-ratio: 5 / 7; width: 100%; padding: 0; border-radius: 10px;
+  background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta);
+  box-shadow: 3px 3px 0 var(--c);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  overflow: hidden; transition: transform .12s, box-shadow .12s; text-align: center;
+}
+.card .band { width: 100%; height: 9px; background: var(--c); border-bottom: 2px solid var(--tinta); }
+.card .emo { font-size: 27px; line-height: 1; position: relative; margin-top: 4px; }
+.card .emo small { position: absolute; right: -14px; bottom: -6px; font-size: 18px; }
+.card .nm { font-family: var(--display); font-size: 9.5px; line-height: 1.1; padding: 0 4px 7px; min-height: 30px; display: flex; align-items: center; }
+.card.sel { transform: translateY(-8px) rotate(-2deg); box-shadow: 5px 7px 0 var(--c), 0 0 0 3px var(--amarillo); }
+.card.new { animation: pop .5s ease-out; }
+@keyframes pop { 0% { transform: scale(.6) rotate(-8deg); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+.card.dark { background: var(--tinta); color: var(--papel); border-color: var(--rosa); }
+.card.big { width: 120px; }
+.card.big .emo { font-size: 46px; }
+.card.big .nm { font-size: 14px; }
+.card.mini { width: 72px; }
+.card.mini .emo { font-size: 26px; }
+.card.mini .nm { font-size: 9.5px; }
+.discardslot { justify-self: center; width: 68px; position: relative; }
+.discardslot .card { width: 68px; transform: rotate(4deg); }
+.discardslot .lbl { position: absolute; left: -30px; right: -30px; bottom: -24px; white-space: nowrap; text-align: center; font-size: 13px; color: var(--suave); font-weight: 600; }
+
+/* ---------- Ventanas ---------- */
+.modal { position: fixed; inset: 0; background: rgba(15, 16, 38, .72); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88%; overflow-y: auto; background: var(--papel); color: var(--tinta);
+  border-radius: 22px 22px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-top: 3px solid var(--tinta); animation: up .2s ease-out;
+}
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+.sheet h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 0 0 6px; }
+.sheet p { margin: 0 0 14px; }
+.sheet .btn { width: 100%; margin-top: 10px; }
+.choices { display: grid; gap: 10px; margin: 6px 0 4px; }
+.choice { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 2px solid var(--tinta); border-radius: 14px; font-weight: 600; font-size: 17px; text-align: left; box-shadow: 3px 3px 0 var(--tinta); }
+.choice .av { font-size: 26px; }
+.choice small { margin-left: auto; color: #5C5F80; font-weight: 400; }
+.cardgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; margin: 8px 0; }
+.cardgrid .card { box-shadow: 3px 3px 0 var(--c); }
+.cardgrid .cnt { position: absolute; top: 12px; right: 4px; background: var(--tinta); color: var(--papel); border-radius: 99px; font-size: 11px; padding: 0 6px; font-weight: 800; }
+.future { display: flex; justify-content: center; gap: 10px; margin: 12px 0 4px; }
+.future > div { width: 30%; max-width: 110px; }
+.future .card { width: 100%; }
+.future .pos { display: block; text-align: center; font-size: 13px; margin-top: 6px; font-weight: 600; }
+.posbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.posbtns .btn { margin: 0; padding: 11px 8px; font-size: 15px; box-shadow: 3px 3px 0 var(--tinta); }
+.posbtns .btn.on { background: var(--amarillo); }
+input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--rosa); height: 36px; }
+.rules h3 { font-family: var(--display); font-weight: 400; font-size: 18px; margin: 18px 0 6px; }
+.rules ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: start; }
+.rules li .e { font-size: 24px; line-height: 1.1; }
+.rules p { margin: 0 0 8px; }
+
+/* Botón gigante de «¡Ni hablar!» */
+.nopebtn {
+  position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 15; white-space: nowrap;
+  font-family: var(--display); font-size: 26px; padding: 16px 30px; border-radius: 99px;
+  background: var(--rosa); color: #fff; border: 3px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta);
+  animation: wobble .6s ease-in-out infinite alternate;
+}
+@keyframes wobble { from { transform: translateX(-50%) rotate(-3deg); } to { transform: translateX(-50%) rotate(3deg) scale(1.04); } }
+
+/* Efectos a pantalla completa */
+.fx { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; text-align: center; padding: 20px; animation: fxin 2.2s ease-out forwards; }
+.fx.boom { background: var(--rosa); }
+.fx.defuse { background: var(--verde); }
+.fx.win { background: var(--amarillo); color: var(--tinta); }
+.fx .big { font-size: 110px; line-height: 1; }
+.fx .txt { font-family: var(--display); font-size: 34px; line-height: 1.1; margin-top: 12px; max-width: 12ch; }
+.fx.boom .txt, .fx.defuse .txt { color: #fff; text-shadow: 3px 3px 0 var(--tinta); }
+@keyframes fxin { 0% { opacity: 0; transform: scale(1.3); } 12% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.toasts { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: grid; justify-items: center; gap: 6px; z-index: 40; pointer-events: none; padding: 0 12px; }
+.toast { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 12px; padding: 9px 14px; font-weight: 600; box-shadow: 3px 3px 0 var(--rosa); max-width: 520px; animation: up .2s ease-out; }
+.toast.err { box-shadow: 3px 3px 0 #E5484D; }
+
+.over { text-align: center; }
+.over .trophy { font-size: 72px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .fuse i { animation-duration: inherit !important; }
+  .fx { animation: fxfade 2.2s linear forwards !important; animation-duration: 2.2s !important; }
+  @keyframes fxfade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+}
+@media (min-height: 760px) { .card .emo { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="fx"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+// ================= Cartas =================
+const CARDS = {
+  bomba:      { n: 'Michi Bomba',     e: '💣', c: '#FF4F9A', d: 'Si la robas y no tienes Antibombas, explotas y quedas fuera.' },
+  antibombas: { n: 'Antibombas',      e: '🧯', c: '#3BB273', d: 'Te salva de una Michi Bomba. Después la escondes donde quieras del mazo.' },
+  zarpazo:    { n: 'Zarpazo',         e: '🐾', c: '#E5484D', d: 'Acabas tu turno sin robar y el siguiente juega 2 turnos seguidos. Si te atacaron, le pasas tus turnos pendientes más 2.' },
+  escaqueo:   { n: 'Escaqueo',        e: '💨', c: '#3D7BFF', d: 'Acabas un turno sin robar carta.' },
+  soborno:    { n: 'Soborno',         e: '🐟', c: '#8C5CFF', d: 'Otro jugador tiene que darte una carta. Elige él cuál.' },
+  remolino:   { n: 'Remolino',        e: '🌀', c: '#00A6A6', d: 'Baraja el mazo.' },
+  bola:       { n: 'Bola de cristal', e: '🔮', c: '#FF4F9A', d: 'Miras en secreto las 3 primeras cartas del mazo.' },
+  nihablar:   { n: '¡Ni hablar!',     e: '✋', c: '#FF8A00', d: 'Cancela cualquier jugada de otro, aunque no sea tu turno. También cancela otro ¡Ni hablar!' },
+  aguacate:   { n: 'Michi Aguacate',  e: '🐱', b: '🥑', c: '#9BC53D', cat: true },
+  ninja:      { n: 'Gato Ninja',      e: '🐱', b: '🥷', c: '#6B6E99', cat: true },
+  disco:      { n: 'Gato Disco',      e: '🐱', b: '🪩', c: '#C04CFD', cat: true },
+  pizza:      { n: 'Gato Pizza',      e: '🐱', b: '🍕', c: '#FFB627', cat: true },
+  siesta:     { n: 'Gato Siesta',     e: '🐱', b: '😴', c: '#7FB7E6', cat: true },
+};
+const CAT_TEXT = 'Sola no hace nada. Úsala en pareja, trío o en un combo de 5 cartas distintas.';
+const ORDER = Object.keys(CARDS);
+const typeOf = (id) => String(id).split('-')[0];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function cardHTML(type, { id = '', cls = '', extra = '' } = {}) {
+  const k = CARDS[type] || CARDS.bomba;
+  const dark = type === 'bomba' ? ' dark' : '';
+  return `<button class="card${dark} ${cls}" style="--c:${k.c}" ${id ? `data-card="${esc(id)}"` : ''} data-type="${type}" aria-label="${esc(k.n)}">
+    <span class="band"></span>
+    <span class="emo">${k.e}${k.b ? `<small>${k.b}</small>` : ''}</span>
+    <span class="nm">${esc(k.n)}</span>${extra}
+  </button>`;
+}
+const cardText = (t) => (CARDS[t].cat ? CAT_TEXT : CARDS[t].d);
+
+// ================= Estado local =================
+const S = {
+  session: JSON.parse(localStorage.getItem('michibum:session') || 'null'),
+  name: localStorage.getItem('michibum:name') || '',
+  view: null, sel: new Set(), local: null, busy: false,
+  seenNotes: new Set(), seenLog: 0, seenEvent: null, seenPeek: null,
+  pollTimer: null, tickTimer: null, needTick: false, insertPos: 0, focus: null, prevHand: new Set(), newCards: new Set(),
+  lastTurnMine: false,
+};
+const $ = (sel) => document.querySelector(sel);
+
+function saveSession(s) {
+  S.session = s;
+  if (s) localStorage.setItem('michibum:session', JSON.stringify(s));
+  else localStorage.removeItem('michibum:session');
+}
+
+function toast(text, err = false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (err ? ' err' : '');
+  el.textContent = text;
+  $('#toasts').append(el);
+  setTimeout(() => el.remove(), err ? 3600 : 3000);
+  while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+}
+
+async function api(op, data = {}) {
+  const s = S.session || {};
+  const res = await fetch('/api/room', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ op, code: s.code, pid: s.pid, token: s.token, ...data }),
+  });
+  let j = {};
+  try { j = await res.json(); } catch { j = { error: 'El servidor no responde bien' }; }
+  if (!res.ok) throw Object.assign(new Error(j.error || 'Algo ha fallado'), { status: res.status });
+  return j;
+}
+
+// Ejecuta una jugada y pinta el resultado
+async function act(op, data) {
+  if (S.busy) return;
+  S.busy = true;
+  try {
+    const j = await api(op, data);
+    if (j.view) setView(j.view);
+    return j;
+  } catch (e) {
+    toast(e.message, true);
+    if (e.status === 403 || e.status === 404) exitRoom();
+  } finally {
+    S.busy = false;
+    render();
+  }
+}
+
+// ================= Sondeo (cada ~1 s) =================
+async function poll() {
+  clearTimeout(S.pollTimer);
+  if (!S.session) return;
+  try {
+    const tick = S.needTick;
+    S.needTick = false;
+    const j = await api('poll', { since: S.view ? S.view.v : -1, tick });
+    if (!j.same && j.view) setView(j.view);
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) { toast(e.message, true); exitRoom(); return; }
+  }
+  schedule();
+}
+function schedule() {
+  clearTimeout(S.pollTimer);
+  if (!S.session || document.hidden) return;
+  const fast = S.view && S.view.pending && S.view.pending.kind === 'window';
+  S.pollTimer = setTimeout(poll, fast ? 550 : 1200);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+function setView(v) {
+  if (S.view && v.v < S.view.v) return;
+  const old = S.view;
+  S.view = v;
+  const me = v.me;
+
+  // Cartas nuevas en la mano (para resaltarlas)
+  if (me) {
+    const hand = new Set(me.hand);
+    S.newCards = old && old.me ? new Set(me.hand.filter((c) => !S.prevHand.has(c))) : new Set();
+    S.prevHand = hand;
+    for (const id of [...S.sel]) if (!hand.has(id)) S.sel.delete(id);
+  }
+
+  // Avisos privados
+  if (me) for (const n of me.notes) {
+    if (!S.seenNotes.has(n.id)) { S.seenNotes.add(n.id); if (old) toast(n.text); }
+  }
+  // Novedades públicas
+  const lastId = v.log.length ? v.log[v.log.length - 1].id : 0;
+  S.seenLog = lastId;
+
+  // Efectos grandes (explosión, desactivar, victoria)
+  if (v.event && v.event.id !== S.seenEvent) {
+    if (old && S.seenEvent !== null) showFx(v.event);
+    S.seenEvent = v.event.id;
+  } else if (S.seenEvent === null) S.seenEvent = v.event ? v.event.id : 0;
+
+  // Bola de cristal: se abre sola la primera vez
+  if (me && me.peek && me.peek.id !== S.seenPeek) { S.seenPeek = me.peek.id; S.local = { type: 'peek' }; }
+
+  // Aviso de turno
+  const mine = v.phase === 'playing' && v.turn === (me && me.id);
+  if (mine && !S.lastTurnMine && old) { navigator.vibrate?.(60); }
+  S.lastTurnMine = mine;
+
+  // Al terminar el tiempo de una jugada, pedimos al servidor que la resuelva
+  clearTimeout(S.tickTimer);
+  if (v.pending) S.tickTimer = setTimeout(() => { S.needTick = true; poll(); }, v.pending.msLeft + 120);
+
+  render();
+}
+
+function showFx(ev) {
+  const p = playerById(ev.pid);
+  const name = p ? p.name : '';
+  const me = S.view.me && ev.pid === S.view.me.id;
+  const map = {
+    boom: ['boom', '💥', me ? '¡Has explotado!' : `¡${name} explota!`],
+    defuse: ['defuse', '🧯', me ? '¡Salvado por los pelos!' : `${name} desactiva una bomba`],
+    win: ['win', '🏆', me ? '¡Has ganado!' : `¡Gana ${name}!`],
+  };
+  const [cls, big, txt] = map[ev.kind] || [];
+  if (!cls) return;
+  if (ev.kind === 'boom') navigator.vibrate?.([80, 40, 200]);
+  $('#fx').innerHTML = `<div class="fx ${cls}"><div><div class="big">${big}</div><div class="txt">${esc(txt)}</div></div></div>`;
+  setTimeout(() => { $('#fx').innerHTML = ''; }, 2300);
+}
+
+const playerById = (id) => S.view && S.view.players.find((p) => p.id === id);
+const nameOf = (id) => (playerById(id) || {}).name || '?';
+
+// ================= Pantallas =================
+function render() {
+  const v = S.view;
+  // Conservar el texto que se esté escribiendo
+  const active = document.activeElement;
+  const keep = active && active.id ? { id: active.id, val: active.value, pos: active.selectionStart } : null;
+
+  if (!S.session || !v) renderHome();
+  else if (v.phase === 'lobby') renderLobby();
+  else renderGame();
+  renderModal();
+
+  if (keep) {
+    const el = document.getElementById(keep.id);
+    if (el && el.value !== undefined) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.pos, keep.pos); } catch {} }
+  }
+}
+
+function renderHome() {
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('sala') || '').toUpperCase();
+  $('#app').innerHTML = `
+  <main class="home">
+    <h1 class="logo" aria-label="Michibum"><span>Michi</span><span>bum</span><b class="mecha">💣</b></h1>
+    <p class="tag">Roba cartas por turnos. Si te sale la bomba y no puedes desactivarla, explotas.</p>
+    <div class="field"><label for="name">Tu nombre</label><input id="name" maxlength="16" autocomplete="nickname" value="${esc(S.name)}" placeholder="Cómo te llaman"></div>
+    ${code ? '' : `<button class="btn rosa" data-act="create">Crear sala</button><p class="or">o entra en la de un amigo</p>`}
+    <div class="join"><input id="code" maxlength="4" inputmode="text" autocapitalize="characters" placeholder="ABCD" value="${esc(code)}" aria-label="Código de sala"><button class="btn ${code ? 'rosa' : ''}" data-act="join">Entrar</button></div>
+    ${code ? '<button class="link" data-act="create">Prefiero crear mi propia sala</button>' : ''}
+    <button class="link" data-act="rules">Cómo se juega</button>
+  </main>`;
+}
+
+function renderLobby() {
+  const v = S.view, me = v.me, host = v.hostId === me.id;
+  const n = v.players.length;
+  $('#app').innerHTML = `
+  <main class="lobby">
+    <div class="codebox">
+      <p>Código de la sala</p>
+      <div class="code">${esc(v.code)}</div>
+      <div class="row">
+        <button class="btn amarillo" data-act="share" style="flex:1">Invitar</button>
+        <button class="btn" data-act="copy">Copiar enlace</button>
+      </div>
+    </div>
+    <ul class="plist">
+      ${v.players.map((p) => `<li><span class="av">${p.avatar}</span>${esc(p.name)}${p.id === me.id ? ' (tú)' : ''}
+        ${p.id === v.hostId ? '<span class="host">anfitrión</span>' : host ? `<button class="kick" data-act="kick" data-id="${p.id}">Quitar</button>` : ''}</li>`).join('')}
+    </ul>
+    <p class="hint">${n < 2 ? 'Hace falta al menos otra persona. Pásale el código o el enlace.' : n >= 5 ? 'Sala completa (5 jugadores).' : `${n} jugadores. Caben hasta 5.`}</p>
+    ${host ? `<button class="btn rosa" data-act="start" ${n < 2 ? 'disabled' : ''}>Empezar partida</button>`
+           : `<p class="hint">Esperando a que ${esc(nameOf(v.hostId))} empiece la partida…</p>`}
+    <div style="display:flex;justify-content:space-between;margin-top:auto">
+      <button class="link" data-act="rules">Cómo se juega</button>
+      <button class="link" data-act="leave">Salir de la sala</button>
+    </div>
+  </main>`;
+}
+
+function analyze(ids) {
+  const types = ids.map(typeOf), n = ids.length;
+  if (!n) return null;
+  if (n === 1) {
+    const t = types[0];
+    if (['zarpazo', 'escaqueo', 'remolino', 'bola'].includes(t)) return { ok: true, label: `Jugar ${CARDS[t].n}` };
+    if (t === 'soborno') return { ok: true, label: 'Pedir Soborno', target: true };
+    if (t === 'nihablar') return { ok: false, why: 'Se usa cuando otro juega una carta: te saldrá un botón.' };
+    if (t === 'antibombas') return { ok: false, why: 'Se usa sola si robas una Michi Bomba.' };
+    return { ok: false, why: 'Las de gato van en pareja, trío o combo de 5 distintas.' };
+  }
+  const same = types.every((t) => t === types[0]);
+  if (n === 2) return same ? { ok: true, label: 'Pareja: robar al azar', target: true } : { ok: false, why: 'Una pareja tiene que ser de cartas iguales.' };
+  if (n === 3) return same ? { ok: true, label: 'Trío: pedir una carta', target: true, named: true } : { ok: false, why: 'Un trío tiene que ser de cartas iguales.' };
+  if (n === 5) return new Set(types).size === 5 ? { ok: true, label: 'Combo de 5: rebuscar' } : { ok: false, why: 'El combo de 5 necesita 5 cartas distintas.' };
+  return { ok: false, why: 'Juega 1 carta, una pareja, un trío o 5 distintas.' };
+}
+
+function statusHTML() {
+  const v = S.view, me = v.me, pd = v.pending;
+  if (v.phase === 'over') {
+    return `<div class="banner mine"><strong>🏆 ${v.winner === me.id ? '¡Has ganado!' : `Gana ${esc(nameOf(v.winner))}`}</strong><span>${v.hostId === me.id ? 'Puedes empezar otra partida.' : 'El anfitrión puede empezar otra partida.'}</span></div>`;
+  }
+  if (pd && pd.kind === 'window') {
+    const a = pd.action, cancelled = pd.nopes % 2 === 1;
+    const what = actionText(a);
+    const sub = cancelled ? `Cancelada por ${esc(nameOf(pd.lastNoper))}. ¿Alguien lo arregla?` : pd.nopes ? '¡Pues sí! Vuelve a valer.' : '¿Alguien dice ¡Ni hablar!?';
+    return `<div class="banner window ${cancelled ? 'cancel' : ''}"><strong>${what}</strong><span>${sub}</span>
+      <div class="fuse"><i style="animation-duration:${pd.msLeft}ms"></i></div></div>`;
+  }
+  if (pd && pd.kind === 'favor') {
+    return pd.target === me.id
+      ? `<div class="banner mine"><strong>${esc(nameOf(pd.by))} te pide un Soborno</strong><span>Elige qué carta darle.</span></div>`
+      : `<div class="banner"><strong>${esc(nameOf(pd.target))} está eligiendo qué carta dar</strong><span>Soborno de ${esc(nameOf(pd.by))}</span></div>`;
+  }
+  if (pd && pd.kind === 'insert') {
+    return pd.by === me.id
+      ? `<div class="banner mine"><strong>Esconde la bomba en el mazo</strong><span>Nadie verá dónde la pones.</span></div>`
+      : `<div class="banner"><strong>${esc(nameOf(pd.by))} está escondiendo la bomba…</strong><span>Recuerda en qué turno estamos 👀</span></div>`;
+  }
+  if (pd && pd.kind === 'pick') {
+    return `<div class="banner"><strong>${esc(nameOf(pd.by))} rebusca en el descarte</strong><span>Combo de 5 cartas distintas</span></div>`;
+  }
+  if (!me.alive) return `<div class="banner"><strong>Has explotado 💥</strong><span>Turno de ${esc(nameOf(v.turn))}. Sigue mirando la partida.</span></div>`;
+  if (v.turn === me.id) {
+    return `<div class="banner mine"><strong>Te toca${v.turnsLeft > 1 ? `: te quedan ${v.turnsLeft} turnos` : ''}</strong><span>Juega las cartas que quieras y termina robando.</span></div>`;
+  }
+  return `<div class="banner"><strong>Turno de ${esc(nameOf(v.turn))}${v.turnsLeft > 1 ? ` (${v.turnsLeft} turnos)` : ''}</strong><span>Ten a mano tu ¡Ni hablar!</span></div>`;
+}
+
+function actionText(a) {
+  const by = esc(nameOf(a.by)), t = a.target ? esc(nameOf(a.target)) : '';
+  switch (a.type) {
+    case 'zarpazo': return `🐾 ${by} juega Zarpazo`;
+    case 'escaqueo': return `💨 ${by} se escaquea`;
+    case 'soborno': return `🐟 ${by} pide Soborno a ${t}`;
+    case 'remolino': return `🌀 ${by} va a barajar`;
+    case 'bola': return `🔮 ${by} quiere ver el futuro`;
+    case 'pareja': return `${by} juega pareja contra ${t}`;
+    case 'trio': return `${by} pide ${esc(CARDS[a.named].n)} a ${t}`;
+    case 'cinco': return `${by} quiere rebuscar en el descarte`;
+    default: return by;
+  }
+}
+
+function renderGame() {
+  const v = S.view, me = v.me, pd = v.pending;
+  const myTurn = v.phase === 'playing' && v.turn === me.id && me.alive;
+  const free = myTurn && !pd;
+  const others = v.players.filter((p) => p.id !== me.id);
+  const hand = [...me.hand].sort((a, b) => ORDER.indexOf(typeOf(a)) - ORDER.indexOf(typeOf(b)) || a.localeCompare(b));
+  const selIds = [...S.sel];
+  const an = analyze(selIds);
+  const focus = S.focus && CARDS[S.focus] ? S.focus : null;
+  const top = v.discard[v.discard.length - 1];
+
+  let info;
+  if (an && !an.ok) info = an.why;
+  else if (focus) info = `<b>${esc(CARDS[focus].n)}.</b> ${esc(cardText(focus))}`;
+  else if (free) info = 'Toca cartas para elegirlas. Toca el mazo o «Robar» para terminar.';
+  else info = me.alive && me.hand.length ? 'Toca una carta para ver qué hace.' : '';
+
+  $('#app').innerHTML = `
+  <main class="game">
+    <div class="top">
+      <button class="roomchip" data-act="menu" aria-label="Menú de la sala">${esc(v.code)}</button>
+      <span class="sp"></span>
+      ${me.peek ? '<button class="iconbtn" data-act="peek" aria-label="Volver a ver la Bola de cristal">🔮</button>' : ''}
+      <button class="iconbtn" data-act="rules" aria-label="Cómo se juega">?</button>
+      <button class="iconbtn" data-act="menu" aria-label="Menú">☰</button>
+    </div>
+    <div class="rivals">
+      ${others.map((p) => `<div class="rival ${v.turn === p.id ? 'turn' : ''} ${p.alive ? '' : 'dead'}" data-turns="${v.turn === p.id && v.turnsLeft > 1 ? '×' + v.turnsLeft : ''}">
+        <div class="av">${p.alive ? p.avatar : '💥'}</div>
+        <div class="nm">${esc(p.name)}</div>
+        <div class="ct">${p.left ? 'se fue' : p.alive ? `🂠 ${p.count}` : 'fuera'}</div>
+      </div>`).join('')}
+    </div>
+    <div class="table">
+      <button class="pile ${free ? 'can' : ''}" data-act="draw" ${free ? '' : 'disabled'} aria-label="Robar del mazo, quedan ${v.deckCount}">
+        <span class="stack"></span><span class="num">${v.deckCount}</span>
+        <span class="lbl">💣 × ${v.bombs} en el mazo</span>
+      </button>
+      <div class="discardslot">
+        ${top ? cardHTML(top, { cls: '' }).replace('<button', '<button data-act="discard"') : '<div class="pile"><span class="empty">Descarte</span></div>'}
+        <span class="lbl">Descarte (${v.discard.length})</span>
+      </div>
+    </div>
+    <div class="status">${statusHTML()}</div>
+    <div class="log">${v.log.slice(-1).map((l) => `<p>${esc(l.text)}</p>`).join('')}</div>
+    <div class="handwrap">
+      <div class="hand">
+        ${hand.map((id) => cardHTML(typeOf(id), { id, cls: `${S.sel.has(id) ? 'sel' : ''} ${S.newCards.has(id) ? 'new' : ''}` })).join('')}
+      </div>
+      ${!hand.length && me.alive ? '<p class="hint" style="text-align:center">Sin cartas. En tu turno robarás.</p>' : ''}
+    </div>
+    <p class="info">${info}</p>
+    <div class="bar">
+      ${v.phase === 'over'
+        ? (v.hostId === me.id ? '<button class="btn rosa full" data-act="start">Otra partida</button>' : '<button class="btn full" data-act="leave">Salir</button>')
+        : myTurn
+          ? `<button class="btn ${an && an.ok ? 'amarillo' : ''}" data-act="play" ${free && an && an.ok ? '' : 'disabled'}>${an && an.ok ? esc(an.label) : 'Jugar'}</button>
+             <button class="btn rosa" data-act="draw" ${free ? '' : 'disabled'}>Robar y acabar</button>`
+          : `<button class="btn ghost full" disabled>${me.alive ? `Esperando a ${esc(nameOf(v.turn))}` : 'Estás fuera de esta partida'}</button>`}
+    </div>
+  </main>
+  ${pd && pd.kind === 'window' && pd.canNope ? `<button class="nopebtn" data-act="nope">✋ ¡${pd.nopes % 2 ? 'Pues sí' : 'Ni hablar'}!</button>` : ''}`;
+}
+
+// ================= Ventanas =================
+function renderModal() {
+  const v = S.view;
+  let html = '', serverModal = true;
+  const me = v && v.me;
+  const pd = v && v.pending;
+
+  // Lo que el servidor espera de mí va primero
+  if (me && pd && pd.kind === 'favor' && pd.target === me.id) {
+    html = `<h2>Soborno para ${esc(nameOf(pd.by))}</h2><p>Elige la carta que le das. Si no eliges en 30 s, se dará una al azar.</p>
+      <div class="cardgrid">${sortHand(me.hand).map((id) => cardHTML(typeOf(id), { id }).replace('<button', '<button data-act="give"')).join('')}</div>`;
+  } else if (me && pd && pd.kind === 'insert' && pd.by === me.id) {
+    const max = v.deckCount;
+    const pos = Math.min(S.insertPos, max);
+    const label = pos === 0 ? 'Arriba del todo: la roba el siguiente' : pos === max ? 'Al fondo del mazo' : `Posición ${pos + 1} de ${max + 1}`;
+    html = `<h2>Esconde la bomba</h2><p>Hay ${max} cartas en el mazo. ¿Dónde la metes?</p>
+      <div class="posbtns">
+        <button class="btn ${pos === 0 ? 'on' : ''}" data-act="pos" data-pos="0">Arriba</button>
+        <button class="btn ${pos === Math.min(1, max) && pos !== 0 ? 'on' : ''}" data-act="pos" data-pos="${Math.min(1, max)}">Segunda</button>
+        <button class="btn ${pos === Math.min(2, max) && pos > 1 ? 'on' : ''}" data-act="pos" data-pos="${Math.min(2, max)}">Tercera</button>
+        <button class="btn ${pos === max && max > 2 ? 'on' : ''}" data-act="pos" data-pos="${max}">Al fondo</button>
+      </div>
+      <input type="range" id="posrange" min="0" max="${max}" value="${pos}" aria-label="Posición en el mazo">
+      <p style="margin:0;font-weight:600">${label}</p>
+      <button class="btn rosa" data-act="insert">Esconder aquí</button>
+      <button class="btn" data-act="insertrandom">Al azar</button>`;
+  } else if (me && pd && pd.kind === 'pick' && pd.by === me.id) {
+    const counts = {};
+    v.discard.filter((t) => t !== 'bomba').forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
+    html = `<h2>Rebusca en el descarte</h2><p>Quédate con la carta que quieras.</p>
+      <div class="cardgrid">${ORDER.filter((t) => counts[t]).map((t) => cardHTML(t, { extra: counts[t] > 1 ? `<span class="cnt">×${counts[t]}</span>` : '' }).replace('<button', `<button data-act="pick"`)).join('')}</div>`;
+  } else if (S.local) {
+    html = localModal();
+    serverModal = false;
+  }
+
+  const box = $('#modal');
+  if (!html) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="modal" ${serverModal ? '' : 'data-act="close"'}><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+
+const sortHand = (h) => [...h].sort((a, b) => ORDER.indexOf(typeOf(a)) - ORDER.indexOf(typeOf(b)));
+
+function localModal() {
+  const L = S.local, v = S.view, me = v && v.me;
+  if (L.type === 'rules') return rulesHTML();
+  if (L.type === 'peek' && me && me.peek) {
+    return `<h2>🔮 Lo que viene</h2><p>Solo lo ves tú. La primera es la siguiente que se roba.</p>
+      <div class="future">${me.peek.cards.map((t, i) => `<div>${cardHTML(t)}<span class="pos">${['1.ª', '2.ª', '3.ª'][i]}</span></div>`).join('') || '<p>El mazo está vacío.</p>'}</div>
+      <button class="btn" data-act="close">Entendido</button>`;
+  }
+  if (L.type === 'target') {
+    const targets = v.players.filter((p) => p.alive && p.id !== me.id && p.count > 0);
+    return `<h2>¿A quién?</h2><p>${esc(analyze([...S.sel]).label)}</p>
+      <div class="choices">${targets.map((p) => `<button class="choice" data-act="target" data-id="${p.id}"><span class="av">${p.avatar}</span>${esc(p.name)}<small>${p.count} cartas</small></button>`).join('') || '<p>Nadie tiene cartas ahora mismo.</p>'}</div>
+      <button class="btn ghost" style="color:var(--tinta)" data-act="close">Cancelar</button>`;
+  }
+  if (L.type === 'named') {
+    return `<h2>¿Qué carta le pides a ${esc(nameOf(L.target))}?</h2><p>Si la tiene, te la tiene que dar.</p>
+      <div class="cardgrid">${ORDER.filter((t) => t !== 'bomba').map((t) => cardHTML(t).replace('<button', '<button data-act="named"')).join('')}</div>
+      <button class="btn" data-act="close">Cancelar</button>`;
+  }
+  if (L.type === 'discard') {
+    const counts = {};
+    v.discard.forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
+    return `<h2>Descarte</h2><p>${v.discard.length} cartas jugadas.</p>
+      <div class="cardgrid">${ORDER.filter((t) => counts[t]).map((t) => cardHTML(t, { extra: `<span class="cnt">×${counts[t]}</span>` })).join('')}</div>
+      <button class="btn" data-act="close">Cerrar</button>`;
+  }
+  if (L.type === 'menu') {
+    const host = v.hostId === me.id;
+    const kickable = host ? v.players.filter((p) => p.id !== me.id && !p.left && (v.phase !== 'playing' || p.alive)) : [];
+    return `<h2>Sala ${esc(v.code)}</h2>
+      <p>${v.players.filter((p) => !p.left).length} jugadores. Comparte el código para que entren cuando acabe esta partida.</p>
+      <button class="btn amarillo" data-act="share">Invitar</button>
+      ${host && kickable.length ? `<p style="margin:18px 0 6px;font-weight:600">¿Alguien se ha quedado colgado? Sácalo para que la partida siga:</p>
+        <div class="choices">${kickable.map((p) => `<button class="choice" data-act="kick" data-id="${p.id}"><span class="av">${p.avatar}</span>Expulsar a ${esc(p.name)}</button>`).join('')}</div>` : ''}
+      <button class="btn" data-act="leave">Salir de la sala</button>
+      <button class="btn ghost" style="color:var(--tinta)" data-act="close">Volver</button>`;
+  }
+  if (L.type === 'confirmleave') {
+    return `<h2>¿Salir de la partida?</h2><p>Si sales ahora, quedas eliminado y tus cartas van al descarte.</p>
+      <button class="btn rosa" data-act="leaveok">Sí, salir</button>
+      <button class="btn" data-act="close">Seguir jugando</button>`;
+  }
+  return '';
+}
+
+function rulesHTML() {
+  const li = (t) => `<li><span class="e">${CARDS[t].e}${CARDS[t].b || ''}</span><span><b>${esc(CARDS[t].n)}.</b> ${esc(cardText(t))}</span></li>`;
+  return `<div class="rules"><h2>Cómo se juega</h2>
+    <p>Entre 2 y 5 jugadores. En el mazo hay una Michi Bomba menos que jugadores. Quien la roba sin poder desactivarla, explota. Gana el último que queda.</p>
+    <p>Empiezas con 7 cartas y 1 Antibombas. En tu turno juega las cartas que quieras (o ninguna) y <b>termina siempre robando</b> una carta del mazo.</p>
+    <h3>Las cartas</h3>
+    <ul>${['bomba', 'antibombas', 'zarpazo', 'escaqueo', 'soborno', 'remolino', 'bola', 'nihablar', 'aguacate'].map(li).join('')}</ul>
+    <h3>Combos</h3>
+    <p><b>2 iguales</b> (de cualquier tipo): le quitas una carta al azar a quien elijas.</p>
+    <p><b>3 iguales</b>: dices qué carta quieres; si la tiene, te la da.</p>
+    <p><b>5 distintas</b>: eliges la carta que quieras del descarte.</p>
+    <p>Cuando alguien juega, hay unos segundos para responder con ¡Ni hablar! (la mecha que se consume).</p>
+    <button class="btn" data-act="close">A jugar</button></div>`;
+}
+
+// ================= Acciones =================
+async function enter(op) {
+  const name = ($('#name')?.value || '').trim();
+  if (!name) { toast('Escribe tu nombre', true); $('#name')?.focus(); return; }
+  S.name = name;
+  localStorage.setItem('michibum:name', name);
+  const code = ($('#code')?.value || '').toUpperCase().replace(/[^A-Z]/g, '');
+  if (op === 'join' && code.length !== 4) { toast('El código tiene 4 letras', true); return; }
+  try {
+    S.busy = true;
+    const j = await api(op, { name, code });
+    saveSession({ code: j.code, pid: j.pid, token: j.token });
+    history.replaceState(null, '', `?sala=${j.code}`);
+    S.view = null; S.seenEvent = null; S.seenNotes = new Set();
+    setView(j.view);
+    schedule();
+  } catch (e) { toast(e.message, true); } finally { S.busy = false; }
+}
+
+function exitRoom() {
+  saveSession(null);
+  S.view = null; S.local = null; S.sel.clear();
+  clearTimeout(S.pollTimer); clearTimeout(S.tickTimer);
+  history.replaceState(null, '', location.pathname);
+  render();
+}
+
+function inviteLink() { return `${location.origin}${location.pathname}?sala=${S.view.code}`; }
+
+async function share() {
+  const url = inviteLink();
+  const text = `¡Ven a jugar a Michibum! Sala ${S.view.code}`;
+  if (navigator.share) { try { await navigator.share({ title: 'Michibum', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copy();
+}
+async function copy() {
+  try { await navigator.clipboard.writeText(inviteLink()); toast('Enlace copiado'); }
+  catch { toast(`Comparte este enlace: ${inviteLink()}`); }
+}
+
+async function doPlay(extra = {}) {
+  const cards = [...S.sel];
+  S.local = null;
+  const r = await act('play', { cards, ...extra });
+  if (r) { S.sel.clear(); S.focus = null; render(); }
+}
+
+document.addEventListener('click', async (e) => {
+  const cardEl = e.target.closest('.hand .card');
+  const el = e.target.closest('[data-act]');
+
+  if (cardEl && !el) {
+    const id = cardEl.dataset.card;
+    S.focus = typeOf(id);
+    const v = S.view;
+    const canSelect = v.phase === 'playing' && v.turn === v.me.id && v.me.alive && !v.pending;
+    if (canSelect) { S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); }
+    render();
+    return;
+  }
+  if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'close' && e.target !== el) return; // clic dentro de la hoja, no en el fondo
+
+  switch (a) {
+    case 'create': return enter('create');
+    case 'join': return enter('join');
+    case 'rules': S.local = { type: 'rules' }; return render();
+    case 'menu': S.local = { type: 'menu' }; return render();
+    case 'peek': S.local = { type: 'peek' }; return render();
+    case 'discard': S.local = { type: 'discard' }; return render();
+    case 'close': S.local = null; return render();
+    case 'share': return share();
+    case 'copy': return copy();
+    case 'start': S.sel.clear(); return act('start');
+    case 'draw': S.sel.clear(); S.focus = null; return act('draw');
+    case 'nope': return act('nope');
+    case 'kick': S.local = null; return act('kick', { target: el.dataset.id });
+    case 'leave':
+      if (S.view && S.view.phase === 'playing' && S.view.me.alive) { S.local = { type: 'confirmleave' }; return render(); }
+      // fallthrough
+    case 'leaveok':
+      S.local = null;
+      try { await api('leave'); } catch {}
+      return exitRoom();
+    case 'play': {
+      const an = analyze([...S.sel]);
+      if (!an || !an.ok) return;
+      if (an.target) { S.local = { type: 'target' }; return render(); }
+      return doPlay();
+    }
+    case 'target': {
+      const target = el.dataset.id;
+      const an = analyze([...S.sel]);
+      if (an && an.named) { S.local = { type: 'named', target }; return render(); }
+      return doPlay({ target });
+    }
+    case 'named': return doPlay({ target: S.local.target, named: el.dataset.type });
+    case 'give': return act('give', { card: el.dataset.card });
+    case 'pick': return act('pick', { type: el.dataset.type });
+    case 'pos': S.insertPos = Number(el.dataset.pos); return render();
+    case 'insert': { const p = S.insertPos; S.insertPos = 0; return act('insert', { pos: p }); }
+    case 'insertrandom': S.insertPos = 0; return act('insert', { pos: Math.floor(Math.random() * (S.view.deckCount + 1)) });
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'posrange') { S.insertPos = Number(e.target.value); render(); }
+  if (e.target.id === 'code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.target.id === 'code' || e.target.id === 'name')) enter($('#code')?.value ? 'join' : 'create');
+  if (e.key === 'Escape' && S.local) { S.local = null; render(); }
+});
+
+// ================= Arranque =================
+(async function boot() {
+  const urlCode = new URLSearchParams(location.search).get('sala');
+  if (S.session && urlCode && urlCode.toUpperCase() !== S.session.code) saveSession(null);
+  if (S.session) {
+    try {
+      const j = await api('poll', { since: -1 });
+      setView(j.view);
+      schedule();
+      return;
+    } catch { saveSession(null); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

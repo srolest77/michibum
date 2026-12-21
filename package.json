@@ -1,0 +1,16 @@
+{
+  "name": "michibum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de cartas multijugador para el móvil: roba, esquiva y que explote otro.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "1.41.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
