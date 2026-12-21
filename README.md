@@ -48,3 +48,4 @@ Abre http://localhost:3000. En local no hace falta Redis: guarda las partidas en
 ## Si alguien se queda colgado
 
 El anfitrión puede abrir el menú (☰) y expulsar a quien no responda, para que la partida siga. Si alguien cierra el navegador, al volver a abrir el enlace recupera su sitio y sus cartas.
+Creador: Serafín Roldán Esteban
