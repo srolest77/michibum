@@ -183,9 +183,9 @@ input {
 .back svg { display: block; width: 100%; height: 100%; }
 
 /* La mano: abanico de cartas que se desliza de lado */
-.hand { display: flex; align-items: flex-end; overflow-x: auto; overflow-y: visible; padding: 24px 16px 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.hand { display: flex; align-items: flex-end; overflow-x: auto; overflow-y: visible; padding: 24px 16px 10px; scrollbar-width: none; }
 .hand::-webkit-scrollbar { display: none; }
-.hand .card { flex: 0 0 92px; margin-right: -16px; scroll-snap-align: start; }
+.hand .card { flex: 0 0 92px; margin-right: -16px; }
 .hand .card:last-child { margin-right: 0; }
 .hand .card:nth-child(odd) { --tilt: -1.2deg; }
 .hand .card:nth-child(even) { --tilt: 1.2deg; }
@@ -519,6 +519,7 @@ function setView(v) {
   if (me) {
     const hand = new Set(me.hand);
     S.newCards = old && old.me ? new Set(me.hand.filter((c) => !S.prevHand.has(c))) : new Set();
+    if (S.newCards.size) S.scrolledToNew = false;
     S.prevHand = hand;
     for (const id of [...S.sel]) if (!hand.has(id)) S.sel.delete(id);
   }
@@ -578,10 +579,22 @@ function render() {
   const active = document.activeElement;
   const keep = active && active.id ? { id: active.id, val: active.value, pos: active.selectionStart } : null;
 
+  const handEl = document.querySelector('.hand');
+  const handScroll = handEl ? handEl.scrollLeft : 0;
   if (!S.session || !v) renderHome();
   else if (v.phase === 'lobby') renderLobby();
   else renderGame();
   renderModal();
+
+  const newHand = document.querySelector('.hand');
+  if (newHand) {
+    newHand.scrollLeft = handScroll;
+    // Si te ha llegado una carta nueva, desliza hasta ella
+    const fresh = newHand.querySelector('.card.new');
+    if (fresh && !S.scrolledToNew) { S.scrolledToNew = true; fresh.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); }
+  }
+  // La animación de carta nueva solo se ve una vez
+  if (S.newCards.size) { clearTimeout(S.newTimer); S.newTimer = setTimeout(() => { S.newCards = new Set(); }, 700); }
 
   if (keep) {
     const el = document.getElementById(keep.id);
@@ -701,7 +714,7 @@ function renderGame() {
   const myTurn = v.phase === 'playing' && v.turn === me.id && me.alive;
   const free = myTurn && !pd;
   const others = v.players.filter((p) => p.id !== me.id);
-  const hand = [...me.hand].sort((a, b) => ORDER.indexOf(typeOf(a)) - ORDER.indexOf(typeOf(b)) || a.localeCompare(b));
+  const hand = [...me.hand];
   const selIds = [...S.sel];
   const an = analyze(selIds);
   const focus = S.focus && CARDS[S.focus] ? S.focus : null;
@@ -770,7 +783,7 @@ function renderModal() {
   // Lo que el servidor espera de mí va primero
   if (me && pd && pd.kind === 'favor' && pd.target === me.id) {
     html = `<h2>Favor para ${esc(nameOf(pd.by))}</h2><p>Elige la carta que le das. Si no eliges en 30 s, se dará una al azar.</p>
-      <div class="cardgrid">${sortHand(me.hand).map((id) => cardHTML(typeOf(id), { id }).replace('<button', '<button data-act="give"')).join('')}</div>`;
+      <div class="cardgrid">${me.hand.map((id) => cardHTML(typeOf(id), { id }).replace('<button', '<button data-act="give"')).join('')}</div>`;
   } else if (me && pd && pd.kind === 'insert' && pd.by === me.id) {
     const max = v.deckCount;
     const pos = Math.min(S.insertPos, max);

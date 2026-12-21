@@ -103,7 +103,7 @@ export function startGame(s, me) {
   for (const [t, c] of Object.entries(COUNTS)) for (let i = 0; i < c; i++) deck.push(`${t}-${i}`);
   shuffle(deck);
   s.players.forEach((p, i) => {
-    p.hand = [`antibombas-${i}`, ...deck.splice(0, 7)];
+    p.hand = shuffle([`antibombas-${i}`, ...deck.splice(0, 7)]);
     Object.assign(p, { alive: true, left: false, peek: null, notes: [] });
   });
   // Con 2-3 jugadores se devuelven solo 2 Desactivaciones al mazo; con 4-5, las que sobran (2 o 1).
