@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#262A55">
+<meta name="theme-color" content="#17463A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Michibum</title>
@@ -13,15 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 :root {
-  --mesa: #262A55;
-  --mesa-2: #30356A;
-  --mesa-3: #3C427F;
+  --mesa: #17463A;
+  --mesa-2: rgba(8, 30, 24, .55);
+  --mesa-3: rgba(8, 30, 24, .8);
   --papel: #FFF6E3;
   --tinta: #191B36;
   --rosa: #FF4F9A;
   --amarillo: #FFD23F;
   --verde: #3BB273;
-  --suave: #B9BCE0;
+  --suave: #BFD6CC;
   --display: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
   --ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
@@ -29,9 +29,12 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: var(--mesa);
-  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
-  background-size: 14px 14px;
+  background-color: var(--mesa);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(70,150,115,.55), transparent 65%),
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.55), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
   color: var(--papel);
   font-family: var(--ui);
   font-size: 16px;
@@ -101,7 +104,10 @@ input {
 .rival { flex: 0 0 auto; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; background: var(--mesa-2); border-radius: 14px; padding: 6px 12px 6px 8px; position: relative; border: 2px solid transparent; }
 .rival .av { font-size: 26px; line-height: 1; grid-row: 1 / 3; }
 .rival .nm { font-weight: 600; font-size: 14px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rival .ct { font-size: 13px; color: var(--suave); line-height: 1.1; }
+.rival .ct { font-size: 13px; color: var(--suave); line-height: 1.1; display: flex; align-items: center; gap: 6px; }
+.rival .fan { display: inline-flex; height: 18px; }
+.rival .fan .back { width: 12px; height: 17px; border-radius: 2px; margin-right: -7px; border-width: 1px; box-shadow: none; }
+.rival .fan .back:last-child { margin-right: 0; }
 .rival.turn { border-color: var(--amarillo); background: var(--mesa-3); }
 .rival.turn::after { content: attr(data-turns); position: absolute; top: -8px; right: -6px; background: var(--amarillo); color: var(--tinta); font-size: 12px; font-weight: 800; border-radius: 99px; padding: 1px 7px; }
 .rival.turn[data-turns=""]::after { display: none; }
@@ -109,12 +115,12 @@ input {
 
 .table { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 6px 18px 4px; align-items: center; }
 .pile { position: relative; justify-self: center; width: 72px; height: 96px; border: 0; padding: 0; background: none; }
-.pile .stack { position: absolute; inset: 0; border-radius: 12px; border: 2px solid var(--tinta); background: var(--tinta); box-shadow: 4px 4px 0 var(--rosa), 8px 8px 0 var(--tinta); }
-.pile .stack::before { content: ""; position: absolute; inset: 7px; border-radius: 7px; border: 2px dashed rgba(255,79,154,.55); }
-.pile .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 28px; color: var(--papel); }
+.pile .stack { position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 2px 0 #E8DCC8, 0 4px 0 #CDBFA6, 0 6px 0 #E8DCC8, 0 8px 0 #B8A98E, 0 12px 16px rgba(0,0,0,.5); }
+.pile .stack .back { width: 100%; height: 100%; }
+.pile .num { position: absolute; right: -10px; top: -10px; min-width: 30px; height: 30px; padding: 0 6px; display: grid; place-items: center; font-family: var(--display); font-size: 15px; color: var(--tinta); background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 99px; }
 .pile .lbl { position: absolute; left: -30px; right: -30px; bottom: -24px; white-space: nowrap; text-align: center; font-size: 13px; color: var(--suave); font-weight: 600; }
 .pile.can .stack { animation: invite 1.4s ease-in-out infinite; }
-@keyframes invite { 50% { box-shadow: 4px 4px 0 var(--amarillo), 8px 8px 0 var(--tinta); } }
+@keyframes invite { 50% { transform: translateY(-4px); } }
 .pile .empty { position: absolute; inset: 0; border-radius: 12px; border: 2px dashed var(--mesa-3); display: grid; place-items: center; color: var(--suave); font-size: 13px; }
 
 .status { margin: 30px 14px 0; }
@@ -127,7 +133,7 @@ input {
 .banner.window span { color: var(--tinta); opacity: .7; }
 .banner.window.cancel { background: #FFD9E8; }
 
-/* La mecha: el tiempo para decir «¡Ni hablar!» se consume como un petardo */
+/* La mecha: el tiempo para decir «Va a ser que no» se consume como un petardo */
 .fuse { position: relative; height: 10px; margin-top: 8px; }
 .fuse i { position: absolute; left: 0; top: 4px; height: 3px; width: 100%; background: repeating-linear-gradient(90deg, var(--tinta) 0 6px, transparent 6px 9px); transform-origin: left; animation: burn linear forwards; }
 .fuse i::after { content: "✨"; position: absolute; right: -10px; top: -9px; font-size: 16px; }
@@ -137,40 +143,61 @@ input {
 .log p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .log p:last-child { color: var(--papel); }
 
-.handwrap { overflow-y: auto; padding: 12px 12px 12px; min-height: 120px; }
+.handwrap { display: flex; flex-direction: column; justify-content: flex-end; min-height: 170px; }
 .hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px 8px; }
-.info { margin: 0 12px 4px; min-height: 38px; font-size: 14px; line-height: 1.35; color: var(--suave); }
+.info { display: none; }
 .info b { color: var(--papel); }
-.bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px 12px; background: var(--mesa); border-top: 2px solid var(--mesa-2); }
+.bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px 12px; background: rgba(6, 26, 20, .7); }
 .bar .btn { padding: 14px 10px; font-size: 16px; }
 .bar .full { grid-column: 1 / -1; }
 
 /* ---------- Cartas ---------- */
 .card {
-  --c: var(--rosa);
-  position: relative; aspect-ratio: 5 / 7; width: 100%; padding: 0; border-radius: 10px;
-  background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta);
-  box-shadow: 3px 3px 0 var(--c);
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  overflow: hidden; transition: transform .12s, box-shadow .12s; text-align: center;
+  --c: #E9559B;
+  position: relative; aspect-ratio: 5 / 7; width: 100%; padding: 5px 5px 0; border-radius: 9px;
+  background: linear-gradient(#FFFDF7, #F3EBDD); color: #1E1B1A; border: 1px solid rgba(0,0,0,.35);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 3px 8px rgba(0,0,0,.45);
+  display: flex; flex-direction: column; overflow: hidden; text-align: center;
+  transition: transform .14s, box-shadow .14s;
 }
-.card .band { width: 100%; height: 9px; background: var(--c); border-bottom: 2px solid var(--tinta); }
-.card .emo { font-size: 27px; line-height: 1; position: relative; margin-top: 4px; }
-.card .emo small { position: absolute; right: -14px; bottom: -6px; font-size: 18px; }
-.card .nm { font-family: var(--display); font-size: 9.5px; line-height: 1.1; padding: 0 4px 7px; min-height: 30px; display: flex; align-items: center; }
-.card.sel { transform: translateY(-8px) rotate(-2deg); box-shadow: 5px 7px 0 var(--c), 0 0 0 3px var(--amarillo); }
+.card .art { display: block; flex: 1 1 auto; min-height: 0; border-radius: 6px; background: var(--c); border: 1.5px solid #1E1B1A; overflow: hidden; position: relative; }
+.card .art svg { display: block; width: 100%; height: 100%; }
+.card .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 40%); pointer-events: none; }
+.card .nm { font-family: var(--display); font-size: 10px; line-height: 1.05; padding: 5px 2px 6px; min-height: 28px; display: flex; align-items: center; justify-content: center; }
+.card .desc { display: none; }
+.card.dark { background: linear-gradient(#2C2630, #1A161C); color: #FFE14D; }
+.card.sel { transform: translateY(-18px); box-shadow: 0 0 0 3px var(--amarillo), 0 10px 18px rgba(0,0,0,.5); z-index: 2; }
 .card.new { animation: pop .5s ease-out; }
-@keyframes pop { 0% { transform: scale(.6) rotate(-8deg); } 70% { transform: scale(1.08); } 100% { transform: none; } }
-.card.dark { background: var(--tinta); color: var(--papel); border-color: var(--rosa); }
-.card.big { width: 120px; }
-.card.big .emo { font-size: 46px; }
-.card.big .nm { font-size: 14px; }
-.card.mini { width: 72px; }
-.card.mini .emo { font-size: 26px; }
-.card.mini .nm { font-size: 9.5px; }
-.discardslot { justify-self: center; width: 68px; position: relative; }
-.discardslot .card { width: 68px; transform: rotate(4deg); }
+@keyframes pop { 0% { transform: translateY(-30px) scale(.7) rotate(-8deg); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+.card.big { width: 150px; }
+.card.big .nm { font-size: 15px; }
+.card.big .desc { display: block; font-size: 11px; line-height: 1.25; padding: 0 6px 8px; color: #4A4440; }
+.card.dark.big .desc { color: #E8DCC8; }
+.discardslot { justify-self: center; width: 74px; position: relative; }
+.discardslot .card { width: 74px; transform: rotate(5deg); }
+.discardslot .card .nm { font-size: 8.5px; min-height: 22px; }
 .discardslot .lbl { position: absolute; left: -30px; right: -30px; bottom: -24px; white-space: nowrap; text-align: center; font-size: 13px; color: var(--suave); font-weight: 600; }
+
+/* Reverso de las cartas */
+.back { display: block; border-radius: 8px; overflow: hidden; border: 1.5px solid rgba(0,0,0,.5); box-shadow: 0 2px 5px rgba(0,0,0,.4); background: #C8243B; }
+.back svg { display: block; width: 100%; height: 100%; }
+
+/* La mano: abanico de cartas que se desliza de lado */
+.hand { display: flex; align-items: flex-end; overflow-x: auto; overflow-y: visible; padding: 24px 16px 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.hand::-webkit-scrollbar { display: none; }
+.hand .card { flex: 0 0 92px; margin-right: -16px; scroll-snap-align: start; }
+.hand .card:last-child { margin-right: 0; }
+.hand .card:nth-child(odd) { --tilt: -1.2deg; }
+.hand .card:nth-child(even) { --tilt: 1.2deg; }
+.hand .card:not(.sel) { transform: rotate(var(--tilt)); }
+
+/* Vista ampliada de la carta tocada */
+.preview { display: flex; gap: 12px; align-items: center; margin: 0 14px 6px; min-height: 52px; }
+.preview .card { flex: 0 0 40px; width: 40px; padding: 2px 2px 0; border-radius: 5px; }
+.preview .card .nm { display: none; }
+.preview .card .art { border-width: 1px; border-radius: 4px; margin-bottom: 2px; }
+.preview p { margin: 0; font-size: 14px; line-height: 1.35; color: var(--suave); }
+.preview p b { color: var(--papel); }
 
 /* ---------- Ventanas ---------- */
 .modal { position: fixed; inset: 0; background: rgba(15, 16, 38, .72); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
@@ -188,7 +215,6 @@ input {
 .choice .av { font-size: 26px; }
 .choice small { margin-left: auto; color: #5C5F80; font-weight: 400; }
 .cardgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; margin: 8px 0; }
-.cardgrid .card { box-shadow: 3px 3px 0 var(--c); }
 .cardgrid .cnt { position: absolute; top: 12px; right: 4px; background: var(--tinta); color: var(--papel); border-radius: 99px; font-size: 11px; padding: 0 6px; font-weight: 800; }
 .future { display: flex; justify-content: center; gap: 10px; margin: 12px 0 4px; }
 .future > div { width: 30%; max-width: 110px; }
@@ -200,11 +226,12 @@ input {
 input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--rosa); height: 36px; }
 .rules h3 { font-family: var(--display); font-weight: 400; font-size: 18px; margin: 18px 0 6px; }
 .rules ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
-.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: start; }
-.rules li .e { font-size: 24px; line-height: 1.1; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+.rules li .e { width: 34px; height: 38px; border-radius: 5px; overflow: hidden; background: var(--c); border: 1.5px solid #1E1B1A; display: block; }
+.rules li .e svg { width: 100%; height: 100%; display: block; }
 .rules p { margin: 0 0 8px; }
 
-/* Botón gigante de «¡Ni hablar!» */
+/* Botón gigante de «Va a ser que no» */
 .nopebtn {
   position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 15; white-space: nowrap;
   font-family: var(--display); font-size: 26px; padding: 16px 30px; border-radius: 99px;
@@ -248,32 +275,158 @@ input[type=range] { padding: 0; border: 0; background: none; accent-color: var(-
 <script>
 // ================= Cartas =================
 const CARDS = {
-  bomba:      { n: 'Michi Bomba',     e: '💣', c: '#FF4F9A', d: 'Si la robas y no tienes Antibombas, explotas y quedas fuera.' },
-  antibombas: { n: 'Antibombas',      e: '🧯', c: '#3BB273', d: 'Te salva de una Michi Bomba. Después la escondes donde quieras del mazo.' },
-  zarpazo:    { n: 'Zarpazo',         e: '🐾', c: '#E5484D', d: 'Acabas tu turno sin robar y el siguiente juega 2 turnos seguidos. Si te atacaron, le pasas tus turnos pendientes más 2.' },
-  escaqueo:   { n: 'Escaqueo',        e: '💨', c: '#3D7BFF', d: 'Acabas un turno sin robar carta.' },
-  soborno:    { n: 'Soborno',         e: '🐟', c: '#8C5CFF', d: 'Otro jugador tiene que darte una carta. Elige él cuál.' },
-  remolino:   { n: 'Remolino',        e: '🌀', c: '#00A6A6', d: 'Baraja el mazo.' },
-  bola:       { n: 'Bola de cristal', e: '🔮', c: '#FF4F9A', d: 'Miras en secreto las 3 primeras cartas del mazo.' },
-  nihablar:   { n: '¡Ni hablar!',     e: '✋', c: '#FF8A00', d: 'Cancela cualquier jugada de otro, aunque no sea tu turno. También cancela otro ¡Ni hablar!' },
-  aguacate:   { n: 'Michi Aguacate',  e: '🐱', b: '🥑', c: '#9BC53D', cat: true },
-  ninja:      { n: 'Gato Ninja',      e: '🐱', b: '🥷', c: '#6B6E99', cat: true },
-  disco:      { n: 'Gato Disco',      e: '🐱', b: '🪩', c: '#C04CFD', cat: true },
-  pizza:      { n: 'Gato Pizza',      e: '🐱', b: '🍕', c: '#FFB627', cat: true },
-  siesta:     { n: 'Gato Siesta',     e: '🐱', b: '😴', c: '#7FB7E6', cat: true },
+  bomba:      { n: 'Michi Bomba',      c: '#3A2340', d: 'Si la robas y no tienes Desactivación, explotas y quedas fuera.' },
+  antibombas: { n: 'Desactivación',    c: '#4CAF6E', d: 'Te salva de una Michi Bomba. Después la escondes donde quieras del mazo.' },
+  zarpazo:    { n: 'Ataque',           c: '#E2463F', d: 'Acabas tu turno sin robar y el siguiente juega 2 turnos seguidos. Si te atacaron, le pasas tus turnos pendientes más 2.' },
+  escaqueo:   { n: 'Pasar',            c: '#3F7FE0', d: 'Acabas un turno sin robar carta.' },
+  soborno:    { n: 'Favor',            c: '#8E5BE8', d: 'Otro jugador tiene que darte una carta. Elige él cuál.' },
+  remolino:   { n: 'Barajar',          c: '#1FA5A0', d: 'Baraja el mazo.' },
+  bola:       { n: 'Ver el futuro',    c: '#E9559B', d: 'Miras en secreto las 3 primeras cartas del mazo.' },
+  nihablar:   { n: 'Va a ser que no',  c: '#F28A1E', d: 'Cancela cualquier jugada de otro, aunque no sea tu turno. También cancela otro Va a ser que no.' },
+  aguacate:   { n: 'Michi Aguacate',   c: '#B5D86A', cat: true },
+  ninja:      { n: 'Gato Ninja',       c: '#5B5F86', cat: true },
+  disco:      { n: 'Gato Disco',       c: '#C25BF0', cat: true },
+  pizza:      { n: 'Gato Pizza',       c: '#FFC23D', cat: true },
+  siesta:     { n: 'Gato Siesta',      c: '#8CC3EE', cat: true },
 };
 const CAT_TEXT = 'Sola no hace nada. Úsala en pareja, trío o en un combo de 5 cartas distintas.';
 const ORDER = Object.keys(CARDS);
 const typeOf = (id) => String(id).split('-')[0];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// ================= Ilustraciones (SVG dibujado a mano, original) =================
+const INK = '#1E1B1A';
+const st = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+function rays(color = '#fff', op = 0.16) {
+  let p = '';
+  for (let i = 0; i < 16; i += 2) {
+    const a1 = (i / 16) * Math.PI * 2, a2 = ((i + 1) / 16) * Math.PI * 2;
+    p += `M50 58 L${(50 + Math.cos(a1) * 110).toFixed(1)} ${(58 + Math.sin(a1) * 110).toFixed(1)} L${(50 + Math.cos(a2) * 110).toFixed(1)} ${(58 + Math.sin(a2) * 110).toFixed(1)}Z`;
+  }
+  return `<path d="${p}" fill="${color}" opacity="${op}"/>`;
+}
+function eyes(kind) {
+  const open = (r = 7, pr = 3.6, dx = 0) => [37, 63].map((x) => `<circle cx="${x}" cy="54" r="${r}" fill="#fff" ${st}/><circle cx="${x + dx}" cy="55" r="${pr}" fill="${INK}"/><circle cx="${x + dx + 1.4}" cy="53.4" r="1.2" fill="#fff"/>`).join('');
+  switch (kind) {
+    case 'angry': return open(7, 3.4) + `<path d="M28 43 L45 49 M72 43 L55 49" ${st} stroke-width="4" fill="none"/>`;
+    case 'wide': return open(9, 2.4);
+    case 'shiny': return open(8, 5.5);
+    case 'side': return open(7, 3.4, 3);
+    case 'closed': return `<path d="M30 55 Q37 61 44 55 M56 55 Q63 61 70 55" ${st} fill="none"/>`;
+    case 'dizzy': return [37, 63].map((x) => `<circle cx="${x}" cy="54" r="7.5" fill="#fff" ${st}/><path d="M${x} 54 m0 -1 a1.5 1.5 0 1 1 -1.5 1.5 a3 3 0 1 1 3 3 a4.5 4.5 0 1 1 -4.5 -4.5" fill="none" stroke="${INK}" stroke-width="1.6"/>`).join('');
+    case 'glasses': return `<path d="M26 49 h20 v9 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4 -4z M54 49 h20 v9 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4 -4z" fill="${INK}"/><path d="M46 51 h8" ${st}/><path d="M30 52 l5 0 M58 52 l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+    case 'mask': return `<rect x="16" y="45" width="68" height="16" rx="7" fill="#2B2B33" ${st}/><path d="M30 53 Q37 49 44 53 M56 53 Q63 49 70 53" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M84 50 q10 -4 14 4 M84 55 q8 2 10 10" stroke="#D33" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    default: return open();
+  }
+}
+function mouth(kind) {
+  switch (kind) {
+    case 'grin': return `<path d="M40 66 Q50 78 60 66 Z" fill="#7A1F2B" ${st}/><path d="M46 72 Q50 75 54 72" fill="#F47C8A"/>`;
+    case 'frown': return `<path d="M42 71 Q50 64 58 71" ${st} fill="none"/>`;
+    case 'o': return `<ellipse cx="50" cy="69" rx="3.6" ry="4.4" fill="#7A1F2B" ${st}/>`;
+    case 'fang': return `<path d="M42 66 Q50 72 58 66" ${st} fill="none"/><path d="M45 67 l2 5 l2 -4 M51 68 l2 4 l2 -5" fill="#fff" ${st} stroke-width="1.6"/>`;
+    default: return `<path d="M50 64 Q46 69 42 66 M50 64 Q54 69 58 66" ${st} fill="none"/>`;
+  }
+}
+function cat({ fur = '#F2A65A', stripe = '#D9822B', e = 'open', m = 'smile', tx = 0, ty = 0, s = 1, top = '' } = {}) {
+  return `<g transform="translate(${tx} ${ty}) translate(50 58) scale(${s}) translate(-50 -58)">
+    <path d="M20 48 L24 14 L46 32 Z M80 48 L76 14 L54 32 Z" fill="${fur}" ${st}/>
+    <path d="M26 38 L28 22 L39 32 Z M74 38 L72 22 L61 32 Z" fill="#F7A9B8"/>
+    <ellipse cx="50" cy="56" rx="34" ry="28" fill="${fur}" ${st}/>
+    <path d="M44 30 l2 9 M50 29 v10 M56 30 l-2 9" stroke="${stripe}" stroke-width="3.2" stroke-linecap="round"/>
+    ${top}
+    ${eyes(e)}
+    <path d="M46.5 61.5 h7 l-3.5 3.6 z" fill="#F47C8A" ${st} stroke-width="1.6"/>
+    ${mouth(m)}
+    <path d="M14 60 l16 2 M14 68 l16 -2 M86 60 l-16 2 M86 68 l-16 -2" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  </g>`;
+}
+const paw = (x, y, r = 0, c = '#F2A65A') => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="9" ry="7.5" fill="${c}" ${st}/><path d="M-4 -3 v4 M0 -4 v5 M4 -3 v4" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/></g>`;
+
+const ART = {
+  bomba: () => `${rays('#FF4F6D', .22)}
+    <path d="M62 32 Q70 18 80 20" stroke="#C9A36B" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M80 9 l3 7 l7 -2 l-4 6 l6 4 l-8 1 l1 8 l-5 -6 l-5 5 l1 -8 l-7 -2 l7 -3 l-2 -7 l6 4z" fill="#FFD23F" stroke="#FF6A00" stroke-width="1.6"/>
+    <path d="M26 46 L28 18 L46 34 Z M74 46 L72 18 L54 34 Z" fill="#26222A" ${st}/>
+    <circle cx="50" cy="64" r="32" fill="#26222A" ${st}/>
+    <rect x="56" y="28" width="12" height="9" rx="2" fill="#4A4550" ${st} transform="rotate(25 62 32)"/>
+    <ellipse cx="38" cy="50" rx="7" ry="4" fill="#fff" opacity=".18" transform="rotate(-30 38 50)"/>
+    <path d="M30 56 l13 4 l-13 5z M70 56 l-13 4 l13 5z" fill="#FFE14D"/>
+    <path d="M38 78 Q50 70 62 78" stroke="#FF4F6D" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M14 66 l15 1 M86 66 l-15 1" stroke="#fff" stroke-width="1.4" opacity=".6"/>`,
+  antibombas: () => `${rays()}
+    ${cat({ fur: '#F6C9A0', stripe: '#D99A6C', e: 'side', m: 'o', ty: -4, s: .92, top: '<path d="M18 44 Q20 18 50 16 Q80 18 82 44 Z" fill="#FFD23F" stroke="#1E1B1A" stroke-width="2.6"/><rect x="12" y="40" width="76" height="7" rx="3" fill="#FFB800" stroke="#1E1B1A" stroke-width="2.6"/><circle cx="50" cy="28" r="5" fill="#fff" stroke="#1E1B1A" stroke-width="2"/>' })}
+    <path d="M8 96 Q30 86 46 96" stroke="#E2463F" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M58 96 Q74 104 94 94" stroke="#E2463F" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="translate(52 94) rotate(-25)"><path d="M0 0 L-6 -24 L2 -24Z M0 0 L6 -24 L-2 -24Z" fill="#D7DCE2" ${st} stroke-width="2"/><circle cx="-6" cy="10" r="6" fill="#3F7FE0" ${st} stroke-width="2"/><circle cx="6" cy="10" r="6" fill="#3F7FE0" ${st} stroke-width="2"/></g>`,
+  zarpazo: () => `${rays('#fff', .14)}
+    ${cat({ fur: '#F2A65A', e: 'angry', m: 'fang', ty: -6 })}
+    <path d="M58 82 L92 104 M64 76 L98 98 M70 70 L102 92" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  escaqueo: () => `${rays()}
+    <path d="M4 40 h20 M0 54 h26 M6 68 h18" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    ${cat({ fur: '#C9C3BC', stripe: '#8E8780', e: 'side', m: 'o', tx: 4, ty: -2, s: .9 })}
+    <path d="M30 92 h40 l-8 -8 M70 92 l-8 8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  soborno: () => `${rays()}
+    ${cat({ fur: '#F4E3C8', stripe: '#C9A87A', e: 'shiny', m: 'smile', ty: -8, s: .95 })}
+    <g transform="translate(50 92)"><path d="M-22 0 Q-6 -14 14 0 Q-6 14 -22 0Z" fill="#7CC2F2" ${st}/><path d="M14 0 l12 -9 v18z" fill="#7CC2F2" ${st}/><circle cx="-14" cy="-2" r="2" fill="${INK}"/><path d="M-4 -6 q3 6 0 12 M3 -5 q3 5 0 10" stroke="${INK}" stroke-width="1.4" fill="none"/></g>
+    ${paw(24, 92, -10, '#F4E3C8')}${paw(76, 92, 10, '#F4E3C8')}`,
+  remolino: () => `${rays()}
+    <path d="M50 58 m-38 0 a38 34 0 1 1 76 4 M14 78 a40 30 0 0 0 72 0 M20 30 a36 26 0 0 1 64 6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+    ${cat({ fur: '#F2A65A', e: 'dizzy', m: 'o', s: .85, ty: 2 })}
+    <g transform="translate(16 92) rotate(-15)"><rect x="-7" y="-10" width="14" height="20" rx="2" fill="#fff" ${st} stroke-width="2"/></g>
+    <g transform="translate(84 90) rotate(20)"><rect x="-7" y="-10" width="14" height="20" rx="2" fill="#fff" ${st} stroke-width="2"/></g>`,
+  bola: () => `${rays()}
+    ${cat({ fur: '#3B3446', stripe: '#24202B', e: 'wide', m: 'smile', ty: -14, s: .82 })}
+    <circle cx="50" cy="78" r="22" fill="#BFE6FF" ${st}/>
+    <circle cx="50" cy="78" r="22" fill="url(#g-ball)"/>
+    <path d="M40 70 q4 -6 10 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M46 80 l2 -4 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1z" fill="#FFD23F"/>
+    <path d="M32 98 h36 l-6 8 h-24z" fill="#8B5A2B" ${st}/>
+    ${paw(28, 80, -30, '#3B3446')}${paw(72, 80, 30, '#3B3446')}`,
+  nihablar: () => `${rays()}
+    ${cat({ fur: '#FFFFFF', stripe: '#E2E2E2', e: 'angry', m: 'frown', tx: -12, ty: -4, s: .82 })}
+    <g transform="translate(72 74) rotate(10)"><ellipse cx="0" cy="0" rx="17" ry="19" fill="#fff" ${st}/><ellipse cx="0" cy="5" rx="8" ry="7" fill="#F7A9B8"/><circle cx="-10" cy="-8" r="4" fill="#F7A9B8"/><circle cx="-3" cy="-12" r="4" fill="#F7A9B8"/><circle cx="5" cy="-12" r="4" fill="#F7A9B8"/><circle cx="11" cy="-7" r="4" fill="#F7A9B8"/></g>`,
+  aguacate: () => `${rays()}
+    <path d="M50 12 C24 18 16 58 20 80 C24 104 76 104 80 80 C84 58 76 18 50 12Z" fill="#5E8C31" ${st}/>
+    <path d="M50 20 C30 26 25 58 28 78 C31 96 69 96 72 78 C75 58 70 26 50 20Z" fill="#D9EC9A"/>
+    <circle cx="50" cy="76" r="13" fill="#8B5A2B" ${st}/>
+    <path d="M30 22 L28 4 L42 14Z M70 22 L72 4 L58 14Z" fill="#5E8C31" ${st}/>
+    <g transform="translate(0 -14)">${eyes('open').replace(/cy="5[45]"/g, (m) => m)}</g>
+    <path d="M46.5 47.5 h7 l-3.5 3.6 z" fill="#F47C8A"/><path d="M50 51 Q46 55 43 53 M50 51 Q54 55 57 53" ${st} fill="none"/>`,
+  ninja: () => `${rays('#fff', .1)}
+    ${cat({ fur: '#2F2E3A', stripe: '#1A1922', e: 'mask', m: 'smile', ty: -6 })}
+    <g transform="translate(50 94) rotate(45)"><path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#D7DCE2" ${st} stroke-width="2"/><circle r="2.4" fill="${INK}"/></g>`,
+  disco: () => `${rays('#fff', .2)}
+    <path d="M50 0 v10" stroke="${INK}" stroke-width="2"/>
+    <circle cx="50" cy="18" r="10" fill="#D8DDE6" ${st} stroke-width="2"/>
+    <path d="M40 18 h20 M50 8 v20 M43 11 l14 14 M57 11 l-14 14" stroke="#9AA3B2" stroke-width="1.2"/>
+    ${cat({ fur: '#F2A65A', e: 'glasses', m: 'grin', ty: 10, s: .88 })}
+    <path d="M10 30 l4 3 M90 34 l-5 2 M14 96 l5 -2 M86 98 l-4 -3" stroke="#FFF59A" stroke-width="3" stroke-linecap="round"/>`,
+  pizza: () => `${rays()}
+    ${cat({ fur: '#E9E2D8', stripe: '#B9AFA2', e: 'shiny', m: 'grin', ty: -10, s: .9 })}
+    <g transform="translate(52 96) rotate(-8)"><path d="M-22 -14 Q0 -20 22 -14 L0 18Z" fill="#FFCF5A" ${st}/><path d="M-22 -14 Q0 -20 22 -14 Q0 -24 -22 -14Z" fill="#D9822B" ${st}/><circle cx="-8" cy="-7" r="3.5" fill="#D33" /><circle cx="7" cy="-6" r="3.5" fill="#D33"/><circle cx="0" cy="3" r="3" fill="#D33"/></g>`,
+  siesta: () => `${rays()}
+    <path d="M74 22 h9 l-9 9 h9 M86 10 h6 l-6 6 h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${cat({ fur: '#F2A65A', e: 'closed', m: 'smile', ty: 4, s: .92, top: '<path d="M22 40 Q30 6 62 14 Q72 18 80 40 Z" fill="#3F7FE0" stroke="#1E1B1A" stroke-width="2.6"/><circle cx="64" cy="12" r="6" fill="#fff" stroke="#1E1B1A" stroke-width="2.2"/>' })}
+    <path d="M18 100 Q50 90 82 100" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
+};
+const ART_CACHE = {};
+function art(type) {
+  if (!ART_CACHE[type]) {
+    ART_CACHE[type] = `<svg viewBox="0 0 100 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="g-ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#9AD7FF" stop-opacity=".3"/><stop offset="1" stop-color="#5A4FCF" stop-opacity=".55"/></radialGradient></defs>
+      ${(ART[type] || ART.bomba)()}</svg>`;
+  }
+  return ART_CACHE[type];
+}
+const BACK_SVG = `<svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="140" fill="#C8243B"/><path d="M0 0 L100 140 M100 0 L0 140" stroke="#A81A2F" stroke-width="30" opacity=".5"/><rect x="7" y="7" width="86" height="126" rx="6" fill="none" stroke="#FFD23F" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="50" cy="70" r="24" fill="#26222A" stroke="#FFD23F" stroke-width="3"/><path d="M36 56 L38 40 L48 50Z M64 56 L62 40 L52 50Z" fill="#26222A" stroke="#FFD23F" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 68 l8 3 l-8 3z M60 68 l-8 3 l8 3z" fill="#FFD23F"/><text x="50" y="118" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-size="13" fill="#FFF6E3">MICHIBUM</text></svg>`;
+
 function cardHTML(type, { id = '', cls = '', extra = '' } = {}) {
   const k = CARDS[type] || CARDS.bomba;
-  const dark = type === 'bomba' ? ' dark' : '';
-  return `<button class="card${dark} ${cls}" style="--c:${k.c}" ${id ? `data-card="${esc(id)}"` : ''} data-type="${type}" aria-label="${esc(k.n)}">
-    <span class="band"></span>
-    <span class="emo">${k.e}${k.b ? `<small>${k.b}</small>` : ''}</span>
-    <span class="nm">${esc(k.n)}</span>${extra}
+  return `<button class="card ${type === 'bomba' ? 'dark' : ''} ${cls}" style="--c:${k.c}" ${id ? `data-card="${esc(id)}"` : ''} data-type="${type}" aria-label="${esc(k.n)}">
+    <span class="art">${art(type)}</span>
+    <span class="nm">${esc(k.n)}</span>
+    <span class="desc">${esc(cardText(type))}</span>${extra}
   </button>`;
 }
 const cardText = (t) => (CARDS[t].cat ? CAT_TEXT : CARDS[t].d);
@@ -384,7 +537,7 @@ function setView(v) {
     S.seenEvent = v.event.id;
   } else if (S.seenEvent === null) S.seenEvent = v.event ? v.event.id : 0;
 
-  // Bola de cristal: se abre sola la primera vez
+  // Ver el futuro: se abre sola la primera vez
   if (me && me.peek && me.peek.id !== S.seenPeek) { S.seenPeek = me.peek.id; S.local = { type: 'peek' }; }
 
   // Aviso de turno
@@ -484,7 +637,7 @@ function analyze(ids) {
   if (n === 1) {
     const t = types[0];
     if (['zarpazo', 'escaqueo', 'remolino', 'bola'].includes(t)) return { ok: true, label: `Jugar ${CARDS[t].n}` };
-    if (t === 'soborno') return { ok: true, label: 'Pedir Soborno', target: true };
+    if (t === 'soborno') return { ok: true, label: 'Pedir Favor', target: true };
     if (t === 'nihablar') return { ok: false, why: 'Se usa cuando otro juega una carta: te saldrá un botón.' };
     if (t === 'antibombas') return { ok: false, why: 'Se usa sola si robas una Michi Bomba.' };
     return { ok: false, why: 'Las de gato van en pareja, trío o combo de 5 distintas.' };
@@ -504,14 +657,14 @@ function statusHTML() {
   if (pd && pd.kind === 'window') {
     const a = pd.action, cancelled = pd.nopes % 2 === 1;
     const what = actionText(a);
-    const sub = cancelled ? `Cancelada por ${esc(nameOf(pd.lastNoper))}. ¿Alguien lo arregla?` : pd.nopes ? '¡Pues sí! Vuelve a valer.' : '¿Alguien dice ¡Ni hablar!?';
+    const sub = cancelled ? `Cancelada por ${esc(nameOf(pd.lastNoper))}. ¿Alguien lo arregla?` : pd.nopes ? '¡Pues va a ser que sí! Vuelve a valer.' : '¿Alguien dice «Va a ser que no»?';
     return `<div class="banner window ${cancelled ? 'cancel' : ''}"><strong>${what}</strong><span>${sub}</span>
       <div class="fuse"><i style="animation-duration:${pd.msLeft}ms"></i></div></div>`;
   }
   if (pd && pd.kind === 'favor') {
     return pd.target === me.id
-      ? `<div class="banner mine"><strong>${esc(nameOf(pd.by))} te pide un Soborno</strong><span>Elige qué carta darle.</span></div>`
-      : `<div class="banner"><strong>${esc(nameOf(pd.target))} está eligiendo qué carta dar</strong><span>Soborno de ${esc(nameOf(pd.by))}</span></div>`;
+      ? `<div class="banner mine"><strong>${esc(nameOf(pd.by))} te pide un Favor</strong><span>Elige qué carta darle.</span></div>`
+      : `<div class="banner"><strong>${esc(nameOf(pd.target))} está eligiendo qué carta dar</strong><span>Favor de ${esc(nameOf(pd.by))}</span></div>`;
   }
   if (pd && pd.kind === 'insert') {
     return pd.by === me.id
@@ -525,16 +678,16 @@ function statusHTML() {
   if (v.turn === me.id) {
     return `<div class="banner mine"><strong>Te toca${v.turnsLeft > 1 ? `: te quedan ${v.turnsLeft} turnos` : ''}</strong><span>Juega las cartas que quieras y termina robando.</span></div>`;
   }
-  return `<div class="banner"><strong>Turno de ${esc(nameOf(v.turn))}${v.turnsLeft > 1 ? ` (${v.turnsLeft} turnos)` : ''}</strong><span>Ten a mano tu ¡Ni hablar!</span></div>`;
+  return `<div class="banner"><strong>Turno de ${esc(nameOf(v.turn))}${v.turnsLeft > 1 ? ` (${v.turnsLeft} turnos)` : ''}</strong><span>Ten a mano tu «Va a ser que no»</span></div>`;
 }
 
 function actionText(a) {
   const by = esc(nameOf(a.by)), t = a.target ? esc(nameOf(a.target)) : '';
   switch (a.type) {
-    case 'zarpazo': return `🐾 ${by} juega Zarpazo`;
-    case 'escaqueo': return `💨 ${by} se escaquea`;
-    case 'soborno': return `🐟 ${by} pide Soborno a ${t}`;
-    case 'remolino': return `🌀 ${by} va a barajar`;
+    case 'zarpazo': return `⚔️ ${by} juega Ataque`;
+    case 'escaqueo': return `💨 ${by} pasa`;
+    case 'soborno': return `🙏 ${by} pide un Favor a ${t}`;
+    case 'remolino': return `🔀 ${by} va a barajar`;
     case 'bola': return `🔮 ${by} quiere ver el futuro`;
     case 'pareja': return `${by} juega pareja contra ${t}`;
     case 'trio': return `${by} pide ${esc(CARDS[a.named].n)} a ${t}`;
@@ -557,7 +710,7 @@ function renderGame() {
   let info;
   if (an && !an.ok) info = an.why;
   else if (focus) info = `<b>${esc(CARDS[focus].n)}.</b> ${esc(cardText(focus))}`;
-  else if (free) info = 'Toca cartas para elegirlas. Toca el mazo o «Robar» para terminar.';
+  else if (free) info = 'Toca cartas para elegirlas y pulsa «Jugar». Para acabar, roba del mazo.';
   else info = me.alive && me.hand.length ? 'Toca una carta para ver qué hace.' : '';
 
   $('#app').innerHTML = `
@@ -565,7 +718,7 @@ function renderGame() {
     <div class="top">
       <button class="roomchip" data-act="menu" aria-label="Menú de la sala">${esc(v.code)}</button>
       <span class="sp"></span>
-      ${me.peek ? '<button class="iconbtn" data-act="peek" aria-label="Volver a ver la Bola de cristal">🔮</button>' : ''}
+      ${me.peek ? '<button class="iconbtn" data-act="peek" aria-label="Volver a ver el futuro">🔮</button>' : ''}
       <button class="iconbtn" data-act="rules" aria-label="Cómo se juega">?</button>
       <button class="iconbtn" data-act="menu" aria-label="Menú">☰</button>
     </div>
@@ -573,12 +726,12 @@ function renderGame() {
       ${others.map((p) => `<div class="rival ${v.turn === p.id ? 'turn' : ''} ${p.alive ? '' : 'dead'}" data-turns="${v.turn === p.id && v.turnsLeft > 1 ? '×' + v.turnsLeft : ''}">
         <div class="av">${p.alive ? p.avatar : '💥'}</div>
         <div class="nm">${esc(p.name)}</div>
-        <div class="ct">${p.left ? 'se fue' : p.alive ? `🂠 ${p.count}` : 'fuera'}</div>
+        <div class="ct">${p.left ? 'se fue' : p.alive ? `<span class="fan">${'<span class="back"></span>'.repeat(Math.min(p.count, 6))}</span>${p.count}` : 'fuera'}</div>
       </div>`).join('')}
     </div>
     <div class="table">
       <button class="pile ${free ? 'can' : ''}" data-act="draw" ${free ? '' : 'disabled'} aria-label="Robar del mazo, quedan ${v.deckCount}">
-        <span class="stack"></span><span class="num">${v.deckCount}</span>
+        <span class="stack"><span class="back">${BACK_SVG}</span></span><span class="num">${v.deckCount}</span>
         <span class="lbl">💣 × ${v.bombs} en el mazo</span>
       </button>
       <div class="discardslot">
@@ -594,7 +747,7 @@ function renderGame() {
       </div>
       ${!hand.length && me.alive ? '<p class="hint" style="text-align:center">Sin cartas. En tu turno robarás.</p>' : ''}
     </div>
-    <p class="info">${info}</p>
+    <div class="preview">${focus && !(an && !an.ok) ? cardHTML(focus) : ''}<p>${info}</p></div>
     <div class="bar">
       ${v.phase === 'over'
         ? (v.hostId === me.id ? '<button class="btn rosa full" data-act="start">Otra partida</button>' : '<button class="btn full" data-act="leave">Salir</button>')
@@ -604,7 +757,7 @@ function renderGame() {
           : `<button class="btn ghost full" disabled>${me.alive ? `Esperando a ${esc(nameOf(v.turn))}` : 'Estás fuera de esta partida'}</button>`}
     </div>
   </main>
-  ${pd && pd.kind === 'window' && pd.canNope ? `<button class="nopebtn" data-act="nope">✋ ¡${pd.nopes % 2 ? 'Pues sí' : 'Ni hablar'}!</button>` : ''}`;
+  ${pd && pd.kind === 'window' && pd.canNope ? `<button class="nopebtn" data-act="nope">✋ ${pd.nopes % 2 ? '¡Pues va a ser que sí!' : '¡Va a ser que no!'}</button>` : ''}`;
 }
 
 // ================= Ventanas =================
@@ -616,7 +769,7 @@ function renderModal() {
 
   // Lo que el servidor espera de mí va primero
   if (me && pd && pd.kind === 'favor' && pd.target === me.id) {
-    html = `<h2>Soborno para ${esc(nameOf(pd.by))}</h2><p>Elige la carta que le das. Si no eliges en 30 s, se dará una al azar.</p>
+    html = `<h2>Favor para ${esc(nameOf(pd.by))}</h2><p>Elige la carta que le das. Si no eliges en 30 s, se dará una al azar.</p>
       <div class="cardgrid">${sortHand(me.hand).map((id) => cardHTML(typeOf(id), { id }).replace('<button', '<button data-act="give"')).join('')}</div>`;
   } else if (me && pd && pd.kind === 'insert' && pd.by === me.id) {
     const max = v.deckCount;
@@ -696,17 +849,17 @@ function localModal() {
 }
 
 function rulesHTML() {
-  const li = (t) => `<li><span class="e">${CARDS[t].e}${CARDS[t].b || ''}</span><span><b>${esc(CARDS[t].n)}.</b> ${esc(cardText(t))}</span></li>`;
+  const li = (t) => `<li><span class="e" style="--c:${CARDS[t].c}">${art(t)}</span><span><b>${esc(CARDS[t].n)}.</b> ${esc(cardText(t))}</span></li>`;
   return `<div class="rules"><h2>Cómo se juega</h2>
     <p>Entre 2 y 5 jugadores. En el mazo hay una Michi Bomba menos que jugadores. Quien la roba sin poder desactivarla, explota. Gana el último que queda.</p>
-    <p>Empiezas con 7 cartas y 1 Antibombas. En tu turno juega las cartas que quieras (o ninguna) y <b>termina siempre robando</b> una carta del mazo.</p>
+    <p>Empiezas con 7 cartas y 1 Desactivación. En tu turno juega las cartas que quieras (o ninguna) y <b>termina siempre robando</b> una carta del mazo.</p>
     <h3>Las cartas</h3>
     <ul>${['bomba', 'antibombas', 'zarpazo', 'escaqueo', 'soborno', 'remolino', 'bola', 'nihablar', 'aguacate'].map(li).join('')}</ul>
     <h3>Combos</h3>
     <p><b>2 iguales</b> (de cualquier tipo): le quitas una carta al azar a quien elijas.</p>
     <p><b>3 iguales</b>: dices qué carta quieres; si la tiene, te la da.</p>
     <p><b>5 distintas</b>: eliges la carta que quieras del descarte.</p>
-    <p>Cuando alguien juega, hay unos segundos para responder con ¡Ni hablar! (la mecha que se consume).</p>
+    <p>Cuando alguien juega, hay unos segundos para responder con «Va a ser que no» (la mecha que se consume).</p>
     <button class="btn" data-act="close">A jugar</button></div>`;
 }
 
